@@ -1,0 +1,31 @@
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--blue);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 0 0 4px var(--blue-wash);
+}
+
+.panel h3 {
+  font-size: 16px;
+}
+
+.hint {
+  margin: -6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--red);
+}
