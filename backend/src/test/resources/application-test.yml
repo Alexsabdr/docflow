@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:docflow;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000
+    username: sa
+    password:
+
+docflow:
+  demo-data: false
+  outbox:
+    enabled: false
+  workflow:
+    overdue-check-interval: 1h
+  redactor:
+    url: http://localhost:1
+    timeout: 200ms
