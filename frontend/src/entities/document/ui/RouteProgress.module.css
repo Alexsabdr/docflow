@@ -1,0 +1,44 @@
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.progress span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.progress span + span {
+  margin-left: 14px;
+  position: relative;
+}
+
+.progress span + span::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 11px;
+  width: 12px;
+  height: 1.5px;
+  background: var(--line);
+}
+
+.done {
+  background: var(--blue);
+}
+
+.now {
+  border: 2px solid var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-wash);
+}
+
+.lateNow {
+  border: 2px solid var(--red);
+  box-shadow: 0 0 0 3px var(--red-wash);
+}
+
+.ahead {
+  border: 1.5px solid var(--line);
+}
