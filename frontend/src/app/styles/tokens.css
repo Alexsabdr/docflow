@@ -1,0 +1,67 @@
+/*
+ * An office desk: documents are sheets of paper lying on a grey-blue desk.
+ * Ink blue is for visas and actions, red pencil for rejections and missed deadlines,
+ * stamp green for what is registered. Nothing else gets a colour.
+ */
+:root {
+  --sans: 'Onest Variable', system-ui, sans-serif;
+  --serif: 'PT Serif', Georgia, serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --desk: #e4e7ea;
+  --desk-deep: #d5dade;
+  --paper: #fffdf8;
+  --paper-shade: #f6f3ec;
+  --paper-edge: #e2ddd1;
+  --ink: #1a2130;
+  --muted: #5d6676;
+  --faint: #8b93a1;
+  --line: #d3d7dc;
+  --rule: #e7e3d9;
+
+  --blue: #2747a8;
+  --blue-ink: #1d3580;
+  --blue-wash: #e6ebf8;
+  --red: #b8342a;
+  --red-wash: #f8e6e2;
+  --green: #2c7a4b;
+  --green-wash: #e3f1e8;
+  --amber: #a86a12;
+  --amber-wash: #fbf0dc;
+  --marker: #ffe58a;
+
+  --focus: #2747a8;
+  --radius: 6px;
+  --sheet-shadow: 0 1px 0 var(--paper-edge), 0 10px 30px -12px rgb(26 33 48 / 0.28);
+  --raise-shadow: 0 2px 6px rgb(26 33 48 / 0.1), 0 18px 40px -16px rgb(26 33 48 / 0.35);
+}
+
+/* Evening in the archive: the desk goes dark, paper turns into warm grey card. */
+:root[data-theme='dark'] {
+  --desk: #14171c;
+  --desk-deep: #0f1115;
+  --paper: #1e2229;
+  --paper-shade: #23282f;
+  --paper-edge: #2c323b;
+  --ink: #e6e8ec;
+  --muted: #a3abb8;
+  --faint: #727b89;
+  --line: #313741;
+  --rule: #2b3038;
+
+  --blue: #8ea6f4;
+  --blue-ink: #b7c6fa;
+  --blue-wash: #26304a;
+  --red: #f08a7e;
+  --red-wash: #3d2422;
+  --green: #79c796;
+  --green-wash: #1e3526;
+  --amber: #e5b25d;
+  --amber-wash: #3a2f1c;
+  --marker: #6b5a17;
+
+  --focus: #8ea6f4;
+  --sheet-shadow: 0 1px 0 var(--paper-edge), 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  --raise-shadow: 0 2px 6px rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
