@@ -1,0 +1,227 @@
+.canvas {
+  position: relative;
+  height: 460px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-shade);
+  overflow: hidden;
+}
+
+.canvas :global(.react-flow__attribution) {
+  background: transparent;
+  font-size: 9px;
+  opacity: 0.5;
+}
+
+.grid {
+  color: var(--line);
+}
+
+.edge :global(.react-flow__edge-path) {
+  stroke: var(--faint);
+  stroke-width: 1.5;
+}
+
+.handle {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--paper);
+  background: var(--faint);
+}
+
+/* author and registry office: the two fixed ends of every route */
+.terminal {
+  position: relative;
+  min-width: 150px;
+  padding: 12px 16px;
+  border: 1px dashed var(--faint);
+  border-radius: 999px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.terminalLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.terminalName {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stage {
+  position: relative;
+  width: 236px;
+  padding: 10px 10px 8px;
+  border: 1px solid var(--paper-edge);
+  border-top: 3px solid var(--faint);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--sheet-shadow);
+  cursor: default;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.selected {
+  border-top-color: var(--blue);
+}
+
+.over {
+  border-color: var(--blue) !important;
+  background: var(--blue-wash) !important;
+  transform: translateY(-2px);
+}
+
+.stageHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.stageNo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stageTools {
+  display: flex;
+  gap: 2px;
+}
+
+.stageTools button,
+.people button {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+}
+
+.stageTools button:hover:not(:disabled),
+.people button:hover {
+  background: var(--paper-shade);
+  color: var(--ink);
+}
+
+.stageTools button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.mode {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-shade);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mode span {
+  padding: 1px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.mode .modeOn {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.people {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.people li:hover {
+  background: var(--paper-shade);
+}
+
+.personText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.personText strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.personText small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dropHint {
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--faint);
+  font-size: 12px;
+  text-align: center;
+}
+
+.endGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.newStage {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 180px;
+  padding: 18px 12px;
+  border: 1.5px dashed var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.newStage span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.newStage small {
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.newStage:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
