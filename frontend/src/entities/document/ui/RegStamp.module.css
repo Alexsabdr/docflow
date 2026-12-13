@@ -1,0 +1,45 @@
+.stamp {
+  display: inline-grid;
+  gap: 2px;
+  padding: 8px 12px 9px;
+  border: 2px solid var(--green);
+  border-radius: 4px;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 12px;
+  transform: rotate(-2.5deg);
+  /* ink that did not quite take everywhere */
+  mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgb(0 0 0 / 0.82) 100%);
+}
+
+.head {
+  padding-bottom: 4px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row span {
+  width: 14px;
+  opacity: 0.8;
+}
+
+.fresh {
+  animation: press 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes press {
+  from {
+    transform: rotate(-8deg) scale(1.5);
+    opacity: 0;
+  }
+}

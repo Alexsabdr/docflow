@@ -1,0 +1,38 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px 0 7px;
+  border-left: 3px solid currentColor;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.plain {
+  color: var(--muted);
+  background: var(--paper-shade);
+}
+
+.blue {
+  color: var(--blue);
+  background: var(--blue-wash);
+}
+
+.red {
+  color: var(--red);
+  background: var(--red-wash);
+}
+
+.green {
+  color: var(--green);
+  background: var(--green-wash);
+}
+
+.stamp {
+  color: var(--paper);
+  background: var(--green);
+  border-left-color: var(--green);
+}
