@@ -1,0 +1,31 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Java / Maven
+backend/target/
+!backend/.mvn/wrapper/maven-wrapper.jar
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+htmlcov/
+
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Local env
+.env
+.env.local
+
+# Local tooling
+.claude/
