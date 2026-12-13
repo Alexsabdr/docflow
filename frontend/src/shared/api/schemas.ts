@@ -74,7 +74,12 @@ export const stageSchema = z.object({
 });
 export type Stage = z.infer<typeof stageSchema>;
 
-export const revisionSchema = z.object({ number: z.number(), title: z.string(), body: z.string(), createdAt: z.string() });
+export const revisionSchema = z.object({
+  number: z.number(),
+  title: z.string(),
+  body: z.string(),
+  createdAt: z.string(),
+});
 export type Revision = z.infer<typeof revisionSchema>;
 
 export const attachmentSchema = z.object({

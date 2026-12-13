@@ -75,8 +75,11 @@ export function createHttpApi(tokens: TokenStore, onUnauthorized: () => void): D
     recall: (id) => action(id, 'recall'),
     history: (id) => json(z.array(historyEntrySchema), `/documents/${id}/history`),
     personalData: async (id, revision) =>
-      (await json(z.object({ findings: z.array(findingSchema) }), `/documents/${id}/personal-data`, { query: { revision } }))
-        .findings,
+      (
+        await json(z.object({ findings: z.array(findingSchema) }), `/documents/${id}/personal-data`, {
+          query: { revision },
+        })
+      ).findings,
 
     upload(id, file) {
       const form = new FormData();
