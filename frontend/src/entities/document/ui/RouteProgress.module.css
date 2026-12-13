@@ -22,7 +22,7 @@
   right: 11px;
   width: 12px;
   height: 1.5px;
-  background: var(--line);
+  background: var(--faint);
 }
 
 .done {
@@ -40,5 +40,5 @@
 }
 
 .ahead {
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--faint);
 }
