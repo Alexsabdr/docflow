@@ -1,9 +1,9 @@
 -- One row per document type and year; locked while a number is taken, so numbers have no gaps or repeats.
 CREATE TABLE registration_counters (
     doc_type   VARCHAR(20) NOT NULL,
-    year       INT         NOT NULL,
+    reg_year   INT         NOT NULL,
     last_value INT         NOT NULL,
-    PRIMARY KEY (doc_type, year)
+    PRIMARY KEY (doc_type, reg_year)
 );
 
 CREATE TABLE audit_log (

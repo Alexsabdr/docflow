@@ -17,7 +17,7 @@ public class RegistrationCounter {
     @Embeddable
     public record Key(
             @Enumerated(EnumType.STRING) @Column(name = "doc_type") DocumentType type,
-            @Column(name = "year") int year) implements Serializable {}
+            @Column(name = "reg_year") int year) implements Serializable {}
 
     @EmbeddedId
     private Key key;
