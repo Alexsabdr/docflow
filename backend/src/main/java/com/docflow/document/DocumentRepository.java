@@ -65,5 +65,11 @@ public interface DocumentRepository extends JpaRepository<Document, Long> {
             """)
     List<Long> findWithOverdueStages(Instant now);
 
+    @Query("""
+            select count(distinct s.document.id) from RouteStage s
+            where s.status = com.docflow.document.StageStatus.ACTIVE and s.dueAt < :now
+            """)
+    long findWithOverdueStagesCount(Instant now);
+
     long countByStatus(DocumentStatus status);
 }
