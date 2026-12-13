@@ -1,0 +1,47 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.area {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  outline: none;
+}
+
+.area:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-wash);
+}
+
+.plain {
+  min-height: 84px;
+  padding: 9px 12px;
+}
+
+.paper {
+  min-height: 420px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  font: 17px/1.65 var(--serif);
+  background: transparent;
+}
+
+.paper:focus {
+  box-shadow: none;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--faint);
+}
