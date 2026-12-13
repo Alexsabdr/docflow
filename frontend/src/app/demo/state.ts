@@ -82,5 +82,5 @@ export const STAGE_SLA = 24 * HOUR;
 /** "Петрова Анна Викторовна" -> "Петрова А. В." */
 export function shortName(fullName: string): string {
   const [last, ...rest] = fullName.trim().split(/\s+/);
-  return [last, rest.map((p) => `${p.charAt(0)}.`).join(' ')].filter(Boolean).join(' ');
+  return [last, rest.map((p) => `${p.charAt(0)}.`).join('\u00a0')].filter(Boolean).join(' ');
 }

@@ -40,6 +40,6 @@ describe('demo personal data scanner', () => {
   });
 
   it('reads PDF-style spaces and hyphens', () => {
-    expect(scan('Телефон 8 (903) 555­12­34').map((f) => f.kind)).toEqual(['phone']);
+    expect(scan('Телефон 8\u00a0(903)\u00a0555\u00ad12\u00ad34').map((f) => f.kind)).toEqual(['phone']);
   });
 });

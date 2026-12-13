@@ -32,7 +32,7 @@ describe('DemoOffice', () => {
     const after = await office.approve(furniture.id, 'Проверено');
 
     expect(after.summary.activeStage?.position).toBe(3);
-    expect(after.summary.activeStage?.waitingFor.map((p) => p.name)).toEqual(['Ковалёва М. А.']);
+    expect(after.summary.activeStage?.waitingFor.map((p) => p.name)).toEqual(['Ковалёва М.\u00a0А.']);
   });
 
   it('reports the overdue memo to the director', async () => {
