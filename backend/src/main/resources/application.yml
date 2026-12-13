@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: docflow
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/docflow}
+    username: ${DB_USER:docflow}
+    password: ${DB_PASSWORD:docflow}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: 5672
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+docflow:
+  security:
+    # HMAC key for signing access tokens; the notifier checks tokens with the same key.
+    jwt-secret: ${JWT_SECRET:local-development-secret-change-me-0123456789abcdef}
+    token-ttl: 8h
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  workflow:
+    # Time an approver has for a decision, counted from the moment their stage starts.
+    stage-sla: 24h
+    overdue-check-interval: 5m
+  outbox:
+    enabled: ${OUTBOX_ENABLED:true}
+    poll-interval: 2s
+    batch-size: 50
+    max-attempts: 10
+    exchange: docflow.events
+  redactor:
+    url: ${REDACTOR_URL:http://localhost:8001}
+    timeout: 5s
+  # Creates demo employees and documents in an empty database.
+  demo-data: ${DEMO_DATA:true}
