@@ -1,0 +1,208 @@
+.sheet {
+  display: grid;
+  gap: 16px;
+}
+
+.none {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stages {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  padding: 0 0 16px 34px;
+}
+
+/* the thread between stages */
+.stage::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  left: 11px;
+  width: 1.5px;
+  background: var(--line);
+}
+
+.stage:last-child::before {
+  display: none;
+}
+
+.stageHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  margin-bottom: 6px;
+}
+
+.no {
+  position: absolute;
+  left: 0;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.done .no {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.active .no {
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: 0 0 0 4px var(--blue-wash);
+}
+
+.cancelled .no {
+  border-style: dashed;
+}
+
+.mode {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.rows {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.who strong {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.who small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* a visa in fountain-pen ink */
+.visa,
+.rejected {
+  display: grid;
+  justify-items: end;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.visa {
+  color: var(--blue);
+}
+
+.rejected {
+  color: var(--red);
+}
+
+.visa time,
+.rejected time {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.pending {
+  font-size: 13px;
+  color: var(--amber);
+}
+
+.skipped {
+  font-size: 13px;
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+.note,
+.reason {
+  grid-column: 2 / -1;
+  margin: 2px 0 4px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.note {
+  background: var(--paper-shade);
+  color: var(--muted);
+}
+
+.reason {
+  border-left: 3px solid var(--red);
+  background: var(--red-wash);
+  color: var(--ink);
+}
+
+.past {
+  display: grid;
+  gap: 12px;
+}
+
+.past > button {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.pastRound {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--paper-shade);
+}
+
+.pastTitle {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
