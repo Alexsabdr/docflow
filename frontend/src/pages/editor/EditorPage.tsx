@@ -253,7 +253,7 @@ function Editor({ id, loaded }: { id: number | null; loaded: Details | null }) {
           <div className={styles.routeMain}>
             <p className={styles.lead}>
               Документ идёт по этапам слева направо. На одном этапе несколько человек согласуют параллельно: нужны визы
-              всех или достаточно одной. Перетащите сотрудника на этап или на «Новый этап».
+              всех или достаточно одной. Перетащите сотрудника на этап или на «Новый этап»; длинный маршрут сдвигается мышью.
             </p>
             {stages && author && (
               <RouteEditor author={author} stages={stages} selectedKey={selected} actions={actions} />
