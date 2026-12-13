@@ -39,7 +39,10 @@ DETECTORS: tuple[Detector, ...] = (
     Detector(
         "passport",
         "Паспорт",
-        re.compile(r"паспорт\w*(?:\s+(?:гражданина\s+)?(?:РФ|серии|серия))?\s*(\d{2}\s?\d{2}\s*(?:№|N|номер)?\s*\d{6})", re.I),
+        re.compile(
+            r"паспорт\w*(?:\s+(?:гражданина\s+)?(?:РФ|серии|серия))?\s*(\d{2}\s?\d{2}\s*(?:№|N|номер)?\s*\d{6})",
+            re.I,
+        ),
         group=1,
     ),
     Detector("snils", "СНИЛС", re.compile(r"(?<![\d-])\d{3}-\d{3}-\d{3}[\s-]\d{2}(?![\d-])"), check=snils_valid),
@@ -54,13 +57,36 @@ DETECTORS: tuple[Detector, ...] = (
 )
 
 
+# Text from PDFs comes with no-break spaces and soft hyphens in place of ordinary ones.
+# The mapping is one character to one character, so positions in the normalised text match the original.
+_NORMALISE = str.maketrans(
+    {
+        "\u00a0": " ",
+        "\u2007": " ",
+        "\u202f": " ",
+        "\u00ad": "-",
+        "\u2010": "-",
+        "\u2011": "-",
+        "\u2012": "-",
+        "\u2013": "-",
+        "\u2014": "-",
+        "\u2212": "-",
+    }
+)
+
+
+def normalise(text: str) -> str:
+    return text.translate(_NORMALISE)
+
+
 def _candidates(text: str) -> Iterator[Finding]:
+    plain = normalise(text)
     for detector in DETECTORS:
-        for match in detector.pattern.finditer(text):
+        for match in detector.pattern.finditer(plain):
             start, end = match.span(detector.group)
-            value = text[start:end]
-            if detector.check is None or detector.check(value):
-                yield Finding(detector.kind, detector.label, start, end, value)
+            if detector.check is None or detector.check(plain[start:end]):
+                # The original characters are kept: the PDF search needs them exactly as on the page.
+                yield Finding(detector.kind, detector.label, start, end, text[start:end])
 
 
 def scan(text: str) -> list[Finding]:

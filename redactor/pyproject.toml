@@ -30,8 +30,10 @@ packages = ["app"]
 testpaths = ["tests"]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Russian text is expected here: Cyrillic letters are not typos of Latin ones.
+ignore = ["RUF001", "RUF002", "RUF003"]

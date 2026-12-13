@@ -22,9 +22,7 @@ def test_values_and_positions_point_into_the_text():
         assert CONTRACT[f.start : f.end] == f.value
 
 
-@pytest.mark.parametrize(
-    "phone", ["+7 912 345-67-89", "8 (903) 555-12-34", "+79161234567", "8-800-555-35-35"]
-)
+@pytest.mark.parametrize("phone", ["+7 912 345-67-89", "8 (903) 555-12-34", "+79161234567", "8-800-555-35-35"])
 def test_phone_formats(phone):
     assert kinds(f"Звоните: {phone}.") == ["phone"]
 
@@ -57,3 +55,10 @@ def test_redact_text_replaces_every_finding():
     assert "778899" not in redacted
     assert "ekaterina.volkova" not in redacted
     assert "Волкова Екатерина Сергеевна" in redacted  # names are out of scope, see the module docstring
+
+
+def test_text_extracted_from_pdf_is_normalised_but_values_keep_original_characters():
+    text = "Телефон 8\u00a0(903)\u00a0555\u00ad12\u00ad34"
+    [finding] = scan(text)
+    assert finding.kind == "phone"
+    assert finding.value == text[8:]
