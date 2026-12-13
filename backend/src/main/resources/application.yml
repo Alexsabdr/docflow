@@ -7,11 +7,14 @@ spring:
     password: ${DB_PASSWORD:docflow}
   jpa:
     open-in-view: false
+    properties:
+      hibernate.default_batch_fetch_size: 50
     hibernate:
       ddl-auto: validate
   flyway:
     enabled: true
   rabbitmq:
+    publisher-confirm-type: simple
     host: ${RABBIT_HOST:localhost}
     port: 5672
     username: ${RABBIT_USER:guest}
