@@ -95,9 +95,7 @@ public class DocumentService {
         Document doc = locked(id, clerk);
         Instant now = clock.instant();
         // Check before taking a number: a refused registration must not consume one.
-        if (doc.getStatus() != com.docflow.document.DocumentStatus.APPROVED || !clerk.isClerk()) {
-            doc.register(null, clerk, now);
-        }
+        doc.requireRegistrable(clerk);
         String number = numbers.next(doc.getType(), now);
         events.record(doc, clerk, doc.register(number, clerk, now));
         return number;

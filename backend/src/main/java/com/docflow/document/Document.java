@@ -168,9 +168,14 @@ public class Document {
         return List.of(WorkflowEvent.of(WorkflowEvent.Type.RECALLED, waiting));
     }
 
-    public List<WorkflowEvent> register(String number, Employee clerk, Instant now) {
+    /** Separate from register(), so the service can check before it takes a number from the journal. */
+    public void requireRegistrable(Employee clerk) {
         if (!clerk.isClerk()) throw new ForbiddenActionException("Регистрирует только канцелярия");
         if (status != DocumentStatus.APPROVED) throw new WorkflowException("Зарегистрировать можно только согласованный документ");
+    }
+
+    public List<WorkflowEvent> register(String number, Employee clerk, Instant now) {
+        requireRegistrable(clerk);
         regNumber = number;
         registeredAt = now;
         status = DocumentStatus.REGISTERED;
