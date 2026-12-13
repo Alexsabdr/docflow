@@ -37,7 +37,15 @@ function Changes({ parts }: { parts: DiffPart[] }) {
 }
 
 /** The document as a printed page: letterhead, title, text, and the registry stamp once it is registered. */
-export function DocumentSheet({ details, view }: { details: Details; view: SheetView }) {
+export function DocumentSheet({
+  details,
+  view,
+  freshStamp = false,
+}: {
+  details: Details;
+  view: SheetView;
+  freshStamp?: boolean;
+}) {
   const { summary } = details;
   const revision = (n: number) => details.revisions.find((r) => r.number === n);
   const changes =
@@ -48,7 +56,7 @@ export function DocumentSheet({ details, view }: { details: Details; view: Sheet
       <header className={styles.letterhead}>
         <span className={styles.org}>{ORGANISATION}</span>
         {summary.regNumber && details.registeredAt ? (
-          <RegStamp number={summary.regNumber} date={details.registeredAt} />
+          <RegStamp number={summary.regNumber} date={details.registeredAt} fresh={freshStamp} />
         ) : (
           <span className={styles.draftMark}>Проект</span>
         )}
