@@ -1,0 +1,75 @@
+# Whole stack on one machine: docker compose up --build, then open http://localhost:8083
+# Demo employees are created on first start (ivanov, petrova, morozov, sidorov, belova, kovaleva, orlova), password "demo".
+x-secret: &jwt compose-only-secret-change-me-0123456789abcdef
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: docflow
+      POSTGRES_USER: docflow
+      POSTGRES_PASSWORD: docflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/10-notifier.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docflow"]
+      interval: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    ports:
+      - "15672:15672" # management UI, guest/guest: watch events go through docflow.events
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10
+
+  redactor:
+    build: ./redactor
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      retries: 6
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/docflow
+      DB_USER: docflow
+      DB_PASSWORD: docflow
+      RABBIT_HOST: rabbitmq
+      JWT_SECRET: *jwt
+      REDACTOR_URL: http://redactor:8001
+      ALLOWED_ORIGINS: http://localhost:8083
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redactor:
+        condition: service_healthy
+
+  notifier:
+    build: ./notifier
+    environment:
+      NOTIFIER_DATABASE_URL: postgresql+asyncpg://docflow:docflow@postgres:5432/notifier
+      NOTIFIER_RABBIT_URL: amqp://guest:guest@rabbitmq:5672/
+      NOTIFIER_JWT_SECRET: *jwt
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8083:80"
+    depends_on:
+      - backend
+      - notifier
+
+volumes:
+  pgdata:
