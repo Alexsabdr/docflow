@@ -70,7 +70,7 @@ export function mask(kind: string, value: string): string {
 }
 
 export function scan(text: string): Finding[] {
-  const plain = text.replace(/[   ]/g, ' ').replace(/[­‐-—−]/g, '-');
+  const plain = text.replace(/[\u00a0\u2007\u202f]/g, ' ').replace(/[\u00ad\u2010-\u2014\u2212]/g, '-');
   const candidates: (Finding & { order: number })[] = [];
   DETECTORS.forEach((d, order) => {
     for (const m of plain.matchAll(d.pattern)) {
