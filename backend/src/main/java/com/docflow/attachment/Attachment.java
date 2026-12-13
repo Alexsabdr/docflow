@@ -72,7 +72,7 @@ public class Attachment {
         this.uploadedAt = uploadedAt;
     }
 
-    void redacted(byte[] content, int count) {
+    public void redacted(byte[] content, int count) {
         this.redacted = content;
         this.redactions = count;
         this.redactionStatus = RedactionStatus.DONE;
