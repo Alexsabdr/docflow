@@ -11,7 +11,6 @@ import com.docflow.api.Views.Round;
 import com.docflow.api.Views.Stage;
 import com.docflow.api.Views.Summary;
 import com.docflow.attachment.Attachment;
-import com.docflow.document.Approval;
 import com.docflow.document.Decision;
 import com.docflow.document.Document;
 import com.docflow.document.DocumentStatus;
@@ -64,12 +63,8 @@ public class DocumentViews {
     }
 
     private static Stage stage(RouteStage s, Instant now) {
-        List<ApprovalView> approvals = s.getApprovals().stream().map(DocumentViews::approval).toList();
+        List<ApprovalView> approvals = s.getApprovals().stream().map(ApprovalView::of).toList();
         return new Stage(s.getPosition(), s.getMode(), s.getStatus(), s.getStartedAt(), s.getDueAt(), s.getCompletedAt(),
                 s.isOverdue(now), approvals);
-    }
-
-    private static ApprovalView approval(Approval a) {
-        return new ApprovalView(Person.of(a.getApprover()), a.getDecision(), a.getComment(), a.getDecidedAt());
     }
 }
