@@ -1,0 +1,105 @@
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto 80px;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: var(--sheet-shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.12s;
+}
+
+.row:hover {
+  transform: translateX(3px);
+}
+
+.row[data-status='IN_REVIEW'] {
+  border-left-color: var(--blue);
+}
+
+.row[data-status='REJECTED'],
+.late {
+  border-left-color: var(--red) !important;
+}
+
+.row[data-status='APPROVED'] {
+  border-left-color: var(--green);
+}
+
+.kind {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.number {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--green);
+}
+
+.main {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.main strong {
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.main small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.date {
+  font-size: 13px;
+  text-align: right;
+  color: var(--faint);
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+  }
+
+  .kind {
+    grid-column: 1 / -1;
+  }
+
+  .date {
+    display: none;
+  }
+}
