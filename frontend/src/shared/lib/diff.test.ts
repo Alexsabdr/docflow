@@ -28,4 +28,13 @@ describe('diffWords', () => {
   it('finds nothing in equal texts', () => {
     expect(hasChanges(diffWords('Текст', 'Текст'))).toBe(false);
   });
+
+  it('keeps the word before a new paragraph unchanged', () => {
+    const parts = diffWords('сроки продления.\n\nТелефон', 'сроки продления.\nНовый пункт.\n\nТелефон');
+    expect(parts).toEqual([
+      { kind: 'same', text: 'сроки продления.\n' },
+      { kind: 'added', text: 'Новый пункт.\n\n' },
+      { kind: 'same', text: 'Телефон' },
+    ]);
+  });
 });

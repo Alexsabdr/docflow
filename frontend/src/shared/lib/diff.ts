@@ -12,8 +12,12 @@ function tokens(text: string): string[] {
  * the common prefix and suffix are cut first, which is most of the text in a typical correction.
  */
 export function diffWords(before: string, after: string): DiffPart[] {
-  const a = tokens(before);
-  const b = tokens(after);
+  // Words are compared without the whitespace after them: a new paragraph after a word must not
+  // turn that word into "removed and added again". The text shown is always the newer one.
+  const ta = tokens(before);
+  const tb = tokens(after);
+  const a = ta.map((t) => t.trimEnd());
+  const b = tb.map((t) => t.trimEnd());
   let start = 0;
   while (start < a.length && start < b.length && a[start] === b[start]) start++;
   let endA = a.length;
@@ -38,21 +42,21 @@ export function diffWords(before: string, after: string): DiffPart[] {
     if (last?.kind === kind) last.text += text;
     else if (text) parts.push({ kind, text });
   };
-  push('same', a.slice(0, start).join(''));
+  push('same', tb.slice(0, start).join(''));
   let i = 0;
   let j = 0;
   while (i < midA.length || j < midB.length) {
     if (i < midA.length && j < midB.length && midA[i] === midB[j]) {
-      push('same', midA[i]);
+      push('same', tb[start + j]);
       i++;
       j++;
     } else if (j < midB.length && (i === midA.length || lcs[i][j + 1] >= lcs[i + 1][j])) {
-      push('added', midB[j++]);
+      push('added', tb[start + j++]);
     } else {
-      push('removed', midA[i++]);
+      push('removed', ta[start + i++]);
     }
   }
-  push('same', a.slice(endA).join(''));
+  push('same', tb.slice(endB).join(''));
   return parts;
 }
 
