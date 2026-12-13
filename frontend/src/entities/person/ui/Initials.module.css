@@ -1,0 +1,15 @@
+.initials {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: hsl(var(--hue) 45% 88%);
+  color: hsl(var(--hue) 45% 28%);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+:global([data-theme='dark']) .initials {
+  background: hsl(var(--hue) 30% 26%);
+  color: hsl(var(--hue) 60% 82%);
+}
